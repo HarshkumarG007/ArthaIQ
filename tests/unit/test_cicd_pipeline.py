@@ -12,6 +12,7 @@ Validates:
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -94,6 +95,12 @@ class TestCICDPipelineWorkflow:
                 (s for s in steps if "aquasecurity/trivy-action" in str(s.get("uses", ""))), None
             )
             assert trivy_step is not None
+            trivy_uses = str(trivy_step.get("uses", ""))
+            assert "@0.28.0" not in trivy_uses
+            assert re.fullmatch(r"aquasecurity/trivy-action@[0-9a-f]{40}", trivy_uses)
+            assert trivy_step.get("with", {}).get("image-ref") == (
+                "${{ fromJSON(steps.meta.outputs.json).tags[0] }}"
+            )
             assert trivy_step.get("with", {}).get("format") == "sarif"
             assert "CRITICAL" in trivy_step.get("with", {}).get("severity", "")
             assert trivy_step.get("with", {}).get("ignore-unfixed") is True
