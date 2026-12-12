@@ -117,7 +117,7 @@ class TestCICDPipelineWorkflow:
         assert "HEALTHCHECK" in api_txt
 
         web_txt = DOCKERFILE_WEB.read_text(encoding="utf-8")
-        assert "FROM node:22-alpine AS builder" in web_txt
+        assert "FROM --platform=$BUILDPLATFORM node:22-alpine AS builder" in web_txt
         assert "FROM nginx:1.27-alpine AS runtime" in web_txt
         assert "HEALTHCHECK" in web_txt
 

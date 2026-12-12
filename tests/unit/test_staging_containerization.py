@@ -91,7 +91,7 @@ class TestDockerfileInvariants:
     def test_dockerfile_web_build_and_nginx(self) -> None:
         """Dockerfile.web compiles Vite SPA in Node and runs on hardened Nginx alpine."""
         content = DOCKERFILE_WEB_PATH.read_text(encoding="utf-8")
-        assert "FROM node:22-alpine AS builder" in content
+        assert "FROM --platform=$BUILDPLATFORM node:22-alpine AS builder" in content
         assert "FROM nginx:1.27-alpine AS runtime" in content
         assert "npm ci" in content
         assert "npm run build" in content
