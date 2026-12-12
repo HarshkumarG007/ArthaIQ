@@ -41,6 +41,11 @@ export interface ComparisonData {
   percentile_band: "<P10" | "P10-P50" | "P50-P90" | ">P90" | string;
 }
 
+export type EstimateResponseSource =
+  | "live_api"
+  | "offline_fallback"
+  | "initial_preview";
+
 export interface EstimateResponseData {
   request_id: string;
   status: "ok";
@@ -54,6 +59,8 @@ export interface EstimateResponseData {
   model_version: string;
   data_snapshot_id: string;
   comparison?: ComparisonData | null;
+  response_source?: EstimateResponseSource;
+  latency_ms?: number;
 }
 
 export interface AbstentionReasonData {
@@ -75,6 +82,8 @@ export interface AbstainedResponseData {
   as_of: string;
   model_version: string;
   data_snapshot_id: string;
+  response_source?: EstimateResponseSource;
+  latency_ms?: number;
 }
 
 export type EstimateApiResponse = EstimateResponseData | AbstainedResponseData;

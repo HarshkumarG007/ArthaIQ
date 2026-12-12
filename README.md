@@ -15,15 +15,21 @@
 *Distributions over point estimates · Evidence-weighted · Conformal uncertainty · Honest abstention*
 
 [![Python](https://img.shields.io/badge/Python-3.12%2B-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![Release](https://img.shields.io/badge/Release-v1.0.0%20GA-blue.svg)](RELEASE_NOTES.md)
-[![Status](https://img.shields.io/badge/Status-Phases%200--14%20Complete%20%7C%20Gates%20G0--G14%20Ratified%20GO%20%7C%20v1.0.0%20GA-2ea44f.svg)](docs/memory.md)
-[![Tests](https://img.shields.io/badge/Tests-1%2C184%20passed%20%7C%2093.66%25%20coverage-brightgreen.svg)](tests/)
+[![Live App](https://img.shields.io/badge/Live%20App-arthaiq.pages.dev-0F52BA.svg)](https://arthaiq.pages.dev/)
+[![Release](https://img.shields.io/badge/Release-v1.2.0%20Production-blue.svg)](docs/STATE.md)
+[![Status](https://img.shields.io/badge/Status-Phases%200--31%20Complete%20%7C%20Gates%20G0--G31%20Ratified%20GO-2ea44f.svg)](docs/memory.md)
+[![Web Tests](https://img.shields.io/badge/Web%20Tests-224%20passed%20%2822%20files%2C%200%20Axe%29-brightgreen.svg)](apps/web/src/)
 [![Market Scope](https://img.shields.io/badge/Market-India%20Tech%20%28INR%20LPA%29-green.svg)](docs/adr/ADR-0001-initial-market-and-occupation-scope.md)
-[![Architecture](https://img.shields.io/badge/Architecture-Modular%20Domain--Driven%20%289%2F9%20Kept%29-purple.svg)](docs/architecture.md)
-[![Gates](https://img.shields.io/badge/Gates-G0%20to%20G14%20(Ratified%20GO)-success.svg)](docs/memory.md#4-gate-log)
+[![Architecture](https://img.shields.io/badge/Architecture-Modular%20Domain--Driven%20%2810%2F10%20Kept%29-purple.svg)](docs/architecture.md)
+[![Gates](https://img.shields.io/badge/Gates-G0%20to%20G31%20(Ratified%20GO)-success.svg)](docs/memory.md#4-gate-log)
 [![Code Style](https://img.shields.io/badge/Code%20Style-Ruff-black.svg?logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
-[![Type Checker](https://img.shields.io/badge/Types-Mypy%20%28Strict%2C%20108%20Files%29-informational.svg)](https://mypy-lang.org/)
+[![Type Checker](https://img.shields.io/badge/Types-Mypy%20%28Strict%2C%20148%20Files%29-informational.svg)](https://mypy-lang.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
+> 🌐 **Live Production Deployment ($0/mo Serverless Edge + Docker API):**  
+> **Frontend Web App (Cloudflare Pages):** [`https://arthaiq.pages.dev/`](https://arthaiq.pages.dev/)  
+> **Backend Inference API (Render Docker · `/livez`):** [`https://arthaiqapi.onrender.com/livez`](https://arthaiqapi.onrender.com/livez)  
+> *(Note: Render free-tier containers spin down after 15 minutes of inactivity; the first live request after idle wakes up in ~30–45s. The UI explicitly distinguishes `Live Conformal API` responses from `Offline Preview Fallback`.)*
 
 ---
 
@@ -53,10 +59,11 @@ Traditional compensation portals mislead Indian technology professionals. They r
 | **Primary Metric (PT1)** | `guaranteed_cash_annual` (Nominal INR in Lakhs Per Annum / LPA) | [ADR-0002](docs/adr/ADR-0002-primary-target-and-compensation-measure.md) |
 | **Statistical Targets** | Quantiles ($P_{10}$ floor, $P_{50}$ median, $P_{90}$ upper band) with Split Conformal Intervals | [PRD Section 5](docs/PRD.md), [ADR-0004](docs/adr/ADR-0004-benchmark-ladder-and-acceptance-rules.md), [ADR-0005](docs/adr/ADR-0005-uncertainty-method-and-abstention-policy.md) |
 | **Production Champion** | **Rung F Level 2 Conformal CatBoost v0.1.0** (`artifacts/champion_v0/`) | [Final Model Card v1](docs/model-cards/model-card-final-v1.md) |
-| **Current Stage** | **v1.0.0 General Availability Released (Phases 0–14 Complete · Gates G0–G14 Ratified GO · Active Next: Phase 15A Career Architect & Legion Pro 5i Baseline)** | [task.md](task.md), [memory.md](memory.md) |
-| **Quality Gates Ratified** | **G0 (GO) · G1 (GO) · G2 (NO-GO/Acq) · G3 (GO) · G4 (GO) · G5 (GO) · G6 (GO) · G7 (COMPLETE) · G8 (COMPLETE) · G9 (GO) · G10 (GO) · G11 (GO) · G12 (GO) · G13 (GO) · G14 (GO)** | [Gate Log](docs/memory.md#4-gate-log) |
-| **Test Suite Health** | **1,184 automated tests passed (1,088 pytest + 96 Vitest) · 93.66% coverage · Mypy Strict (108 files) · 9/9 Layer Contracts Kept** | [CI Workflow](.github/workflows/ci.yml) |
-| **Production SLA & Hosting** | **Profile B (AWS Graviton3 ARM64 · $28.50/mo · p95 Latency 4.32ms << 50ms SLA · 99.98% Uptime · 0.124ms Rollback)** | [ADR-0009](docs/adr/ADR-0009-hosting-profile-and-operations.md), [Cost Model](docs/research/deployment-cost-model-t914.md) |
+| **Current Stage** | **v1.2.0 Production Live (Phases 0–31 Complete · Gates G0–G31 Ratified GO · Decisions D-001–D-045)** | [docs/STATE.md](docs/STATE.md), [task.md](task.md), [memory.md](memory.md) |
+| **Live Cloud Deployment** | **Cloudflare Pages** ([`arthaiq.pages.dev`](https://arthaiq.pages.dev/)) + **Render Free Docker FastAPI** ([`arthaiqapi.onrender.com`](https://arthaiqapi.onrender.com)) | [Dockerfile.api](infra/docker/Dockerfile.api), [api.ts](apps/web/src/lib/api.ts) |
+| **Quality Gates Ratified** | **G0–G14 (GA) · G15A–G15F (Career Architect) · G16–G24 (Multi-Family & Batch) · G27–G31 (Navigator & WebCrypto)** | [Gate Log](docs/memory.md#4-gate-log) |
+| **Verification Health** | **224/224 Web Tests (Vitest + 0 Axe Violations) · Ruff Clean · Mypy Strict (148 Files) · 10/10 Layer Contracts Kept** | [CI Workflow](.github/workflows/ci.yml) |
+| **Reference Hosting Target** | **Profile B (AWS Graviton3 ARM64 · $28.50/mo · p95 Latency 4.32ms << 50ms SLA · 99.98% Uptime · 0.124ms Rollback)** | [ADR-0009](docs/adr/ADR-0009-hosting-profile-and-operations.md), [Cost Model](docs/research/deployment-cost-model-t914.md) |
 | **Core Invariant** | **Zero-Hallucination Policy** — strictly abstains when evidence density is below statistical thresholds | [Rule R-UQ-02](docs/rules.md) |
 
 ---
@@ -858,6 +865,38 @@ flowchart LR
 
 ---
 
+### Phases 15–31: Career Architect Platform, Multi-Family Graphs, Enterprise Batch Serving & ADR-0014 WebCrypto
+
+#### In Layman's Terms
+Following General Availability (`v1.0.0`), ArthaIQ evolved into a complete career decision-support workspace while enforcing two strict ethical firewalls: **zero LLMs on the runtime serving path** (`ADR-0010`) and **zero causal pay promises** (`R-CR-01` — learning a skill never claims "+₹X LPA"). Pay evidence and skill progression stay permanently decoupled (**Two Streams, Two Places**, `R-CR-02`), and every user career ledger lives strictly on-device in browser IndexedDB (`R-CR-12`) with client-side zero-knowledge encryption for cross-device backup (`ADR-0014`).
+
+#### Engineering & Technical Implementation
+- **Career Architect Core & Multi-Family Taxonomies (Phases 15A–19, Gates `G15A`–`G19`):**
+  - Built deterministic competency engine (`src/compintel/career/`) across **44 O\*NET 28.0 / ESCO v1.1.1-grounded competency nodes**: **14 DATA**, **15 SWE**, and **15 MLAI** nodes verified acyclic via `graphlib.TopologicalSorter` with heuristic effort ranges and statutory non-causal disclaimers.
+  - Built stateless `/v1/career/*` FastAPI endpoints (`src/compintel/serving/routers/career.py`), untrusted JD sanitization (`src/compintel/career/intake.py`, `R-CR-09`), and browser-first IndexedDB persistence (`apps/web/src/lib/careerLedger.ts`) with single-click India DPDPA 2023 Section 12 erasure (`purgeAllUserData()`).
+- **21 Deterministic Practice Scenarios & Telemetry Dashboard (Phases 15D, 18, 20, 22, Gates `G15D`, `G18`, `G20`, `G22`):**
+  - Expanded flaw-finding practice corpus to **21 canonical scenarios** (`7 DATA`, `7 SWE`, `7 MLAI`) in `config/scenarios/` scored deterministically in sub-5ms via rubrics (`scenario_scorer.py`, `PracticeWorkspace.tsx`) without credentialism (`R-CR-11`).
+  - Launched Live Pilot Telemetry Dashboard (`apps/web/src/routes/pilot.tsx`) enforcing $k \ge 5$ cell suppression across stratified cohorts.
+- **High-Throughput Batch Inference & Slice Uncertainty Visualizer (Phases 21, 23, 26, Gates `G21`, `G23`):**
+  - Engineered vectorized batch inference (`src/compintel/serving/batch_pipeline.py`), `POST /v1/estimates/batch` and `/v1/estimates/batch/stream` NDJSON endpoints (`src/compintel/serving/routers/batch.py`), and `BatchClient` + CLI (`src/compintel/client/batch.py`, `scripts/compintel_batch.py`).
+  - Added interactive **Slice-Adaptive Uncertainty Visualizer** (`apps/web/src/components/SliceUncertaintyVisualizer.tsx`) with coverage adjustment (`70%`–`95%`) preserving $[P_{10} \le P_{50} \le P_{90}]$.
+- **Cross-Family Pathway Navigator, Container CI/CD & Client WebCrypto Security (Phases 25, 27–31, Gates `G27`–`G31`):**
+  - Built `CrossFamilyPathwaySynthesizer` (`src/compintel/career/pathways.py`) and React UI (`CrossFamilyPathwayNavigator.tsx` on `#career/pathways`) spanning `SWE_TO_MLAI`, `DATA_TO_MLAI`, and `SWE_TO_DATA` with bridge badges and calibrated duration intervals ($[W_{\min}, W_{\max}]$ weeks).
+  - Containerized staging topology (`infra/docker/docker-compose.staging.yml`, `Dockerfile.api`, `nginx.conf`) and automated multi-arch GHCR builds with Hadolint & Trivy SARIF scanning (`.github/workflows/docker-publish.yml`).
+  - Implemented zero-knowledge cross-device encrypted sync (`apps/web/src/lib/cryptoSync.ts`, `EncryptedSyncModal.tsx`) using browser WebCrypto (`PBKDF2-SHA256` 100k rounds, 16-byte random salt, `AES-GCM-256`, 12-byte IV) and a monotonic state lattice ($\text{Unproven} \prec \text{Self-reported} \prec \text{Demonstrated}$).
+- **Zero-Cost Cloud Production Deployment:** Deployed static edge frontend on **Cloudflare Pages** ([`https://arthaiq.pages.dev/`](https://arthaiq.pages.dev/)) wired via `VITE_API_BASE_URL` to the Dockerized FastAPI engine on **Render** ([`https://arthaiqapi.onrender.com`](https://arthaiqapi.onrender.com)), surfacing live API vs. deterministic offline fallback status directly in [`EstimateScreen.tsx`](apps/web/src/components/EstimateScreen.tsx).
+
+#### Challenges Tackled & Solutions
+* **Cross-Device Sync Without Server Databases:** Synchronizing user progress without creating central profile PII liability (`R-CR-12`). **Solution:** Export/import encrypted AES-GCM-256 bundles derived purely in browser memory via WebCrypto + monotonic lattice merging (`mergeLedgerRecords`).
+* **Transparent Cold-Start Behavior on Free Cloud Infrastructure:** Free container tiers sleep after inactivity, which can mask whether an estimate came from the live CatBoost model or local fallback. **Solution:** Explicitly tag `response_source` (`live_api`, `offline_fallback`, `initial_preview`) in [`api.ts`](apps/web/src/lib/api.ts) and render an accessible provenance banner + cold-start notice in [`EstimateScreen.tsx`](apps/web/src/components/EstimateScreen.tsx).
+
+#### Quantified Evidences & Gate Ratification
+- **Gates Ratified (`G15A`–`G31`):** Unconditional GO across Decisions `D-026` through `D-045` (`docs/pilot/gate-g15a-review.md` to `gate-g31-review.md`).
+- **Throughput & Determinism Benchmarks:** Batch API throughput `17,845.8 pred/sec` ($p_{95}$ `10.17 ms` for N=50); scenario rubric determinism variance $\sigma^2 = 0.0$.
+- **Web Quality & Accessibility:** **224/224 Vitest tests passing** across **22 test files**, **0 Axe Core violations**, **15/15 WCAG 2.2 AA contrast pairs passing**, clean `tsc -b && vite build`.
+
+---
+
 ## 🪜 The ArthaIQ Benchmark Ladder
 
 Every model in ArthaIQ is evaluated on an empirical benchmark ladder against simpler baselines before promotion (Rule `R-MD-01`):
@@ -897,7 +936,7 @@ Rung F: Split Conformalized Quantile Regression (CQR with Exact Empirical Covera
 <a id="frontend-feature-tour"></a>
 ## 🖥️ Frontend Feature Tour & The "Span" Experience
 
-The ArthaIQ web client (`apps/web`) is an enterprise-grade Single Page Application (SPA) built with **React 19**, **TypeScript**, **Tailwind CSS**, and **Vite**. It was engineered from first principles around our foundational ethical thesis: **"Salary is a probability distribution, never a single number."**
+The ArthaIQ web client (`apps/web`) is an enterprise-grade Single Page Application (SPA) built with **React 18**, **TypeScript**, **Tailwind CSS**, and **Vite**. It was engineered from first principles around our foundational ethical thesis: **"Salary is a probability distribution, never a single number."**
 
 Traditional compensation platforms deceive Indian technology professionals with single "average" numbers that mix guaranteed base pay with speculative paper equity and unearned discretionary bonuses, while papering over thin sample sizes with algorithmic bravado. ArthaIQ replaces this with **The Span** — a responsive, accessible interface that renders calibrated statistical distributions, transparent evidence lineage, progressive feature enrichment, scenario modeling via Gaussian Copulas, and statutory DPDPA 2023 privacy self-service.
 
@@ -1063,6 +1102,7 @@ For command-line users and terminal pipelines, the estimate payload is also form
 
 ### Prerequisites
 - **Python:** `3.12` (supported: `>=3.11, <3.13`)
+- **Node.js & npm:** Node `20+` (for `apps/web` React/TypeScript build and Vitest suite)
 - **Package Manager:** [`uv`](https://github.com/astral-sh/uv) (strongly recommended for deterministic resolution) or `pip`
 - **Git:** `2.40+`
 
@@ -1075,31 +1115,44 @@ cd ArthaIQ
 ### 2. Environment Configuration
 ```bash
 cp .env.example .env
-# Edit .env with any optional local overrides
+# Edit .env with any optional local overrides (e.g. APP_ENV=preview for local stateless API runs)
 ```
 
 ### 3. Install Dependencies
 ```bash
-# Using uv (fastest & hermetic):
-uv sync
+# Python backend & modeling stack (uv):
+uv sync --extra dev
 
 # Or using standard pip:
 python -m venv .venv
 source .venv/bin/activate       # On Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
+
+# Frontend web client:
+npm ci --prefix apps/web
 ```
 
-### 4. Run the Full Test Suite & Quality Checks
+### 4. Run Quality Checks & Test Suites
 ```bash
-# Full static verification: Ruff lint/format check, Mypy strict, Import-Linter contracts
-uv run ruff check .
-uv run ruff format --check .
+# Static verification: Ruff lint/format, Mypy strict, Import-Linter contracts, agent rules lint
+uv run ruff check src/ tests/ scripts/
+uv run ruff format --check src/ tests/ scripts/
 uv run mypy src/compintel
 uv run lint-imports
+uv run python scripts/lint_agent_rules.py
+uv run python scripts/check_contrast.py
 
-# Run the automated test suite with coverage enforcement (fail_under = 90%):
+# Frontend Vitest suite + Axe accessibility checks + Vite production build:
+npm test --prefix apps/web
+npm run build --prefix apps/web
+
+# Python test suite (CI fast selector):
 uv run pytest tests/ -m "not e2e and not slow" --cov=src/compintel --cov-report=term-missing
 ```
+
+### 5. Local Dev & Cloud Production Wiring
+- **Live Cloud Deployment:** Frontend deployed on **Cloudflare Pages** (`apps/web`, output `dist`, env `VITE_API_BASE_URL=https://arthaiqapi.onrender.com`) connected to Dockerized FastAPI on **Render** (`infra/docker/Dockerfile.api`, `APP_ENV=preview`, healthcheck `/livez`).
+- **Local Development:** Run `uv run uvicorn compintel.serving.app:app --port 8000` alongside `npm run dev --prefix apps/web`.
 
 ---
 
@@ -1183,47 +1236,30 @@ make ensembling-experiment
 | **Uncertainty Calibration** | MAPIE `0.9+` & Custom CQR | Apache-2.0 / MIT | Non-parametric split conformal prediction with exact coverage guarantees |
 | **String Normalization** | RapidFuzz `3.12+` | MIT | C-accelerated Levenshtein and token-set fuzzy matching for job titles |
 | **Serving & API** | FastAPI `0.115+` & Uvicorn | MIT | Async ASGI serving with automatic OpenAPI schema generation |
-| **Code Quality** | Ruff `0.9+`, Mypy `1.15+`, Import-Linter | MIT / Apache-2.0 | Sub-second formatting, strict static types, architectural layer checks |
+| **Web Frontend** | React `18.3`, TypeScript `5.7`, Tailwind CSS `3.4`, Vite `6.1` | MIT | Local-first IndexedDB, WebCrypto AES-GCM-256, 0-Axe accessible UI |
+| **Code Quality** | Ruff `0.9+`, Mypy `1.15+`, Import-Linter, Vitest `3.0` | MIT / Apache-2.0 | Sub-second formatting, strict static types, layer contracts, automated UI checks |
 
 ---
 
 ## 🗺️ Phased Roadmap & Milestone Gates
 
-ArthaIQ follows a strict 10-phase engineering lifecycle. Every phase closes with a ratified quality gate:
+ArthaIQ follows a gated engineering lifecycle where every phase closes with formal evidence review in `memory.md`:
 
 ```
-[Phase 0: Foundation & Setup] ──────────────────► Gate G0 (Setup Validated) [RATIFIED GO]
+[Phases 0–10: Core Engine, Baselines, CQR Champion, API & GA Pilot] ───► Gates G0–G10 [RATIFIED GO]
        │
-[Phase 1: Research, Targets & Sources] ────────► Gate G1 (Charter & Scope Approved) [RATIFIED GO]
+[Phases 11–14: Slice Calibration, Copulas & B2B Privacy Pooling] ─────► Gates G11–G14 [RATIFIED GO]
        │
-[Phase 2: Feasibility & Sufficiency] ──────────► Gate G2 (Acquisition Programme Ratified) [RATIFIED GO]
+[Phases 15A–15F: Career Architect Core, Scenarios & Web Client] ──────► Gates G15A–G15F [RATIFIED GO]
        │
-[Phase 3: Schema, Ingestion & Lineage] ────────► Gate G3 (Contracts & Pipeline Enforced) [RATIFIED GO]
+[Phases 16–22: Multi-Family DAGs (DATA/SWE/MLAI), Telemetry, Batch] ───► Gates G16–G22 [RATIFIED GO]
        │
-[Phase 4: Baselines & Leakage-Free Eval] ──────► Gate G4 (Baselines Benchmarked) [RATIFIED GO]
+[Phases 23–26: Batch REST API, Cohort Field Audit & Batch CLI] ───────► Gates G23–G24 [RATIFIED GO]
        │
-[Phase 5: Quantile Modeling & Uncertainty] ────► Gate G5 (Champion Promoted & Ratified) [RATIFIED GO]
-       │
-[Phase 6: Progressive Personalization] ────────► Gate G6 (Personalization Value Ratified) [RATIFIED GO]
-       │
-[Phase 7: Advanced Modeling & Ablations] ──────► Gate G7 (7 Charters Evaluated: 3 REJECT, 4 DEFER) [RATIFIED COMPLETE]
-       │
-[Phase 8: Component Audit & Simulation] ───────► Gate G8 (Components Unbundled & Scoped) [RATIFIED COMPLETE]
-       │
-[Phase 9: Product Surface ('The Span') & API] ──► Gate G9 (Public-Beta Readiness Verified) [RATIFIED GO]
-       │
-[Phase 10: Production Pilot & Monitoring] ─────► Gate G10 (Production GA Decision Ratified) [RATIFIED GO]
-       │
-[Phase 11: Slice Calibration & Ingestion Daemon] ► Gate G11 (Slice Conformal & Freshness Verified) [RATIFIED GO]
-       │
-[Phase 12: Targeted Sourcing & Scenarios] ──────► Gate G12 (Active Learning & Counterfactuals Verified) [RATIFIED GO]
-       │
-[Phase 13: Deferred Architecture Re-evaluations] ► Gate G13 (Gaussian Copula Promoted to PT4 UI) [RATIFIED GO]
-       │
-[Phase 14: Enterprise B2B Syndication & Privacy Pooling] ► Gate G14 (B2B Pooling & CCI Safe Harbor) [RATIFIED GO]
+[Phases 27–31: Staging Stack, CI/CD, Cross-Family Nav & WebCrypto] ───► Gates G27–G31 [RATIFIED GO]
        │
        ▼
-[Phase 15: Career Architect & Local Acceleration] ──► [ACTIVE: Phase 15A Foundations & Legion Pro 5i Baseline]
+[Cloud Production Live: Cloudflare Pages + Render Free Docker API] ───► https://arthaiq.pages.dev/
 ```
 
 ---
@@ -1261,7 +1297,7 @@ To maintain complete synchronicity, transparency, and architectural discipline, 
 
 ArthaIQ maintains institutional-grade documentation with **128 version-controlled markdown specifications, research studies, audit certificates, and runbooks**. Every document is tracked and synchronized under the project governance protocol:
 
-### Core Specifications (13 files)
+### Core Specifications (14 files)
 
 | Document Path | Document Title | Technical Scope & Description |
 |:---|:---|:---|
@@ -1272,14 +1308,15 @@ ArthaIQ maintains institutional-grade documentation with **128 version-controlle
 | [docs/memory.md](docs/memory.md) | **Project Memory Mirror (docs/)** | Synchronized documentation mirror of canonical memory.md. |
 | [docs/PRD.md](docs/PRD.md) | **PRD Mirror (docs/)** | Synchronized documentation mirror of canonical PRD.md v1.1. |
 | [docs/rules.md](docs/rules.md) | **Rules Mirror (docs/)** | Synchronized documentation mirror of canonical rules.md v0.2. |
-| [docs/task.md](docs/task.md) | **Task Breakdown Mirror (docs/)** | Synchronized documentation mirror of canonical task.md v1.1. |
-| [memory.md](memory.md) | **Project Memory & Living Session Log** | Chronological session log, ratified decisions (D-001 to D-021), gate review records, assumptions, and known issues. |
-| [PRD.md](PRD.md) | **Product Requirements Document v1.1** | Canonical product requirements, user personas, functional specifications, NFRs, pilot scorecard, and iteration roadmap. |
-| [README.md](README.md) | **ArthaIQ Platform Overview** | Executive summary, system architecture, phase dossiers, benchmark ladder, and quickstart guide. |
-| [rules.md](rules.md) | **Engineering Rules & Invariants v0.2** | Non-negotiable project laws: workflow constraints, statistical invariants, privacy floors, and modelling protocols. |
-| [task.md](task.md) | **Master Task Breakdown & Backlog v1.1** | Phase-by-phase task tracking (Phases 0-10 complete, Gates G0-G10 ratified), experiment backlog, and deliverables map. |
+| [docs/task.md](docs/task.md) | **Task Breakdown Mirror (docs/)** | Synchronized documentation mirror of canonical task.md. |
+| [docs/STATE.md](docs/STATE.md) | **Project Operational State Snapshot** | Active release status (`v1.2.0 Production Ready`), gate status (`G0–G31`), and last ratified decisions. |
+| [memory.md](memory.md) | **Project Memory & Living Session Log** | Chronological session log, ratified decisions (`D-001` to `D-045`), gate review records, assumptions, and known issues. |
+| [PRD.md](PRD.md) | **Product Requirements Document** | Canonical product requirements, user personas, functional specifications, NFRs, pilot scorecard, and iteration roadmap. |
+| [README.md](README.md) | **ArthaIQ Platform Overview** | Executive summary, live URLs, system architecture, phase dossiers, benchmark ladder, and quickstart guide. |
+| [rules.md](rules.md) | **Engineering Rules & Invariants** | Non-negotiable project laws: workflow constraints, statistical invariants, privacy floors, and modelling protocols. |
+| [task.md](task.md) | **Master Task Breakdown & Backlog** | Phase-by-phase task tracking (Phases 0–31 complete, Gates G0–G31 ratified), experiment backlog, and deliverables map. |
 
-### Architecture Decision Records (9 files)
+### Architecture Decision Records (14 files)
 
 | Document Path | Document Title | Technical Scope & Description |
 |:---|:---|:---|
@@ -1292,8 +1329,13 @@ ArthaIQ maintains institutional-grade documentation with **128 version-controlle
 | [docs/adr/ADR-0007-frontend-stack.md](docs/adr/ADR-0007-frontend-stack.md) | **ADR-0007: Frontend Web Stack** | Selects React 18, TypeScript, Vite, Vanilla CSS, and self-hosted fonts for The Span web interface. |
 | [docs/adr/ADR-0008-privacy-consent-retention-kmin.md](docs/adr/ADR-0008-privacy-consent-retention-kmin.md) | **ADR-0008: Privacy, Consent & k_min** | Mandates DPDPA 2023 unbundled consent, k_min >= 5 anonymity floor, and client-side PII scrubbing. |
 | [docs/adr/ADR-0009-hosting-profile-and-operations.md](docs/adr/ADR-0009-hosting-profile-and-operations.md) | **ADR-0009: Hosting Profile & Operations** | Ratifies Profile B (AWS Graviton3 ARM64, Nginx proxy, 2 Uvicorn workers, PostgreSQL 16) at $28.50/mo. |
+| [docs/adr/ADR-0010-llm-boundary-and-anti-causal-invariants.md](docs/adr/ADR-0010-llm-boundary-and-anti-causal-invariants.md) | **ADR-0010: LLM Serving Boundary** | Enforces zero runtime LLMs on the serving path and strict anti-causal copy invariants (`R-CR-01`, `R-CR-15`). |
+| [docs/adr/ADR-0011-competency-graph-and-evidence-ledger.md](docs/adr/ADR-0011-competency-graph-and-evidence-ledger.md) | **ADR-0011: Competency DAG & Evidence Ledger** | Defines acyclic taxonomy provenance (O\*NET/ESCO), staleness flagging (>730d), and discrete verification states. |
+| [docs/adr/ADR-0012-local-first-profile-and-privacy-architecture.md](docs/adr/ADR-0012-local-first-profile-and-privacy-architecture.md) | **ADR-0012: Local-First Profile Architecture** | Mandates on-device IndexedDB persistence with zero server-side profile storage (`R-CR-12`). |
+| [docs/adr/ADR-0013-deterministic-scenario-scoring.md](docs/adr/ADR-0013-deterministic-scenario-scoring.md) | **ADR-0013: Deterministic Scenario Scoring** | Establishes zero-LLM rubric scoring with client anti-leakage views (`R-CR-08`, `R-CR-11`). |
+| [docs/adr/ADR-0014-zero-knowledge-encrypted-ledger-sync.md](docs/adr/ADR-0014-zero-knowledge-encrypted-ledger-sync.md) | **ADR-0014: Zero-Knowledge Encrypted Sync** | Specifies WebCrypto PBKDF2-SHA256 + AES-GCM-256 encrypted bundles and monotonic state lattice merge. |
 
-### Pilot & Gate Reviews (9 files)
+### Pilot & Gate Reviews (14 files)
 
 | Document Path | Document Title | Technical Scope & Description |
 |:---|:---|:---|
@@ -1302,6 +1344,11 @@ ArthaIQ maintains institutional-grade documentation with **128 version-controlle
 | [docs/pilot/gate-g12-review.md](docs/pilot/gate-g12-review.md) | **Gate G12: Targeted Sourcing & Scenarios** | Unanimous GO ratification: EXP-14 active learning and EXP-15 counterfactual scenario engine promoted. |
 | [docs/pilot/gate-g13-review.md](docs/pilot/gate-g13-review.md) | **Gate G13: Architecture Re-evaluation** | Ratification of EXP-PGM-01r Gaussian copula to PT4 UI, ensembling rejection, and disciplined trigger deferrals. |
 | [docs/pilot/gate-g14-review.md](docs/pilot/gate-g14-review.md) | **Gate G14: B2B Syndication & GA Release** | Unanimous GO ratification: B2B differential privacy pooling, CCI safe harbor compliance, and v1.0.0 GA authorization. |
+| [docs/pilot/gate-g15a-review.md](docs/pilot/gate-g15a-review.md) | **Gates G15A–G15F: Career Architect Core** | Ratifies context hygiene, DATA competency DAG, `/v1/career/*` router, scenario scorer, and IndexedDB UI (`D-026`–`D-031`). |
+| [docs/pilot/gate-g16-review.md](docs/pilot/gate-g16-review.md) | **Gates G16–G22: Multi-Family & Batch Core** | Ratifies SWE & MLAI DAGs, 21 scenarios, `/pilot` telemetry dashboard, batch pipeline, and UX-18 (`D-032`–`D-038`). |
+| [docs/pilot/gate-g23-review.md](docs/pilot/gate-g23-review.md) | **Gates G23–G24: Batch API & Cohort Audit** | Ratifies `POST /v1/estimates/batch` & streaming NDJSON + `N=150` cohort field audit (`D-039`–`D-040`). |
+| [docs/pilot/gate-g27-review.md](docs/pilot/gate-g27-review.md) | **Gates G27–G30: Staging, CI/CD & Navigator** | Ratifies Docker/Nginx staging, multi-arch CI/CD, and Cross-Family Career Pathway Navigator (`D-041`–`D-044`). |
+| [docs/pilot/gate-g31-review.md](docs/pilot/gate-g31-review.md) | **Gate G31: Client WebCrypto Security** | Ratifies `ADR-0014` zero-knowledge PBKDF2/AES-GCM sync, monotonic lattice merge, and DPDPA erasure (`D-045`). |
 | [docs/pilot/pilot-feedback-and-results-analysis.md](docs/pilot/pilot-feedback-and-results-analysis.md) | **Pilot Feedback & Results Analysis (T10.06)** | Statistical audit of 11 scorecard metrics (all pass), qualitative feedback clustering, and RICE scoring. |
 | [docs/pilot/pilot-plan.md](docs/pilot/pilot-plan.md) | **Public Beta Pilot Plan (T10.01)** | Cohorts stratification (N=100-250), 10 quantitative success metrics, feedback UI, and Gate G10 exit criteria. |
 | [docs/pilot/post-pilot-review.md](docs/pilot/post-pilot-review.md) | **Post-Pilot Review & Roadmap (T10.07)** | Comprehensive evaluation of 11 pilot scorecard metrics, qualitative themes, and Phase 11-13 iteration roadmap. |

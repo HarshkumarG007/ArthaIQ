@@ -178,4 +178,33 @@ describe("Automated Accessibility Pass (Axe Core — T9.09)", () => {
     const results = await axe.run(container, AXE_OPTIONS);
     expect(results.violations).toEqual([]);
   });
+
+  it("EstimateScreen with live API provenance badge has 0 axe accessibility violations", async () => {
+    const { container } = render(
+      <EstimateScreen
+        initialEstimate={{
+          ...sampleEstimate,
+          response_source: "live_api",
+          latency_ms: 42,
+        }}
+      />
+    );
+    expect(screen.getByTestId("estimate-source-badge")).toHaveTextContent("Live Conformal API");
+    const results = await axe.run(container, AXE_OPTIONS);
+    expect(results.violations).toEqual([]);
+  });
+
+  it("EstimateScreen with offline fallback provenance badge has 0 axe accessibility violations", async () => {
+    const { container } = render(
+      <EstimateScreen
+        initialEstimate={{
+          ...sampleEstimate,
+          response_source: "offline_fallback",
+        }}
+      />
+    );
+    expect(screen.getByTestId("estimate-source-badge")).toHaveTextContent("Offline Preview Fallback");
+    const results = await axe.run(container, AXE_OPTIONS);
+    expect(results.violations).toEqual([]);
+  });
 });

@@ -45,6 +45,47 @@ const AVAILABLE_WORK_MODELS = [
   { id: "REMOTE", label: "Fully Remote" },
 ];
 
+const SOURCE_BADGE_CONFIG = {
+  live_api: {
+    label: "Live Conformal API",
+    description: "Served live by the production CatBoost CQR engine.",
+    badgeClass: "bg-ok-wash text-ok border-rule",
+  },
+  offline_fallback: {
+    label: "Offline Preview Fallback",
+    description: "Live API unreachable or waking up — showing deterministic local preview.",
+    badgeClass: "bg-caution-wash text-caution border-rule",
+  },
+  initial_preview: {
+    label: "Sample Preview",
+    description: "Submit your profile to query the live CatBoost CQR endpoint.",
+    badgeClass: "bg-sunken text-ink-3 border-rule",
+  },
+} as const;
+
+function renderSourceBanner(result: EstimateApiResponse | null): React.JSX.Element | null {
+  if (!result?.response_source) return null;
+  const config = SOURCE_BADGE_CONFIG[result.response_source];
+  return (
+    <div
+      data-testid="estimate-source-banner"
+      className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rule text-xs font-sans"
+    >
+      <span
+        data-testid="estimate-source-badge"
+        data-source={result.response_source}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-control border font-medium ${config.badgeClass}`}
+      >
+        <span>{config.label}</span>
+        {result.response_source === "live_api" && typeof result.latency_ms === "number" && (
+          <span className="font-mono text-[11px]">({result.latency_ms} ms)</span>
+        )}
+      </span>
+      <span className="text-[11px] text-ink-3">{config.description}</span>
+    </div>
+  );
+}
+
 /**
  * EstimateScreen — Assembles full Master Estimate flow per design.md Section 9 wireframe.
  *
@@ -117,6 +158,7 @@ export function EstimateScreen({
       as_of: "2026-10-19",
       model_version: "0.1.0",
       data_snapshot_id: "SNAP-CANONICAL-20261018",
+      response_source: "initial_preview",
     };
   });
 
@@ -285,11 +327,10 @@ export function EstimateScreen({
                             key={skill}
                             type="button"
                             onClick={() => toggleSkill(skill)}
-                            className={`px-3 py-1.5 rounded-control text-xs font-sans transition-colors min-h-[36px] ${
-                              selected
+                            className={`px-3 py-1.5 rounded-control text-xs font-sans transition-colors min-h-[36px] ${selected
                                 ? "bg-span text-on-span font-medium"
                                 : "bg-sunken text-ink-2 hover:bg-sheet border border-rule"
-                            }`}
+                              }`}
                           >
                             {skill}
                           </button>
@@ -374,6 +415,9 @@ export function EstimateScreen({
             >
               <RangeSpan state="loading" />
               <p className="text-xs font-sans text-ink-3 mt-4">Calculating the range...</p>
+              <p className="text-[11px] font-sans text-ink-3 mt-1 text-center max-w-sm">
+                First request after inactivity may take up to 35s while the API wakes up.
+              </p>
             </div>
           )}
 
@@ -405,6 +449,7 @@ export function EstimateScreen({
           {/* State: Abstained */}
           {!isLoading && !errorState && estimateResult?.status === "abstained" && (
             <div className="bg-sheet rounded-control border border-rule p-6 sm:p-7 shadow-sm flex flex-col gap-6">
+              {renderSourceBanner(estimateResult)}
               <AbstentionNotice
                 reasons={estimateResult.reasons}
                 fallbacks={estimateResult.fallbacks}
@@ -422,6 +467,7 @@ export function EstimateScreen({
               data-testid="estimate-result-card"
               className="bg-sheet rounded-control border border-rule p-6 sm:p-7 shadow-sm flex flex-col gap-6"
             >
+              {renderSourceBanner(okEstimate)}
               {/* 1. Headline */}
               <EstimateHeadline
                 p10={okEstimate.estimate.p10}
@@ -490,11 +536,10 @@ export function EstimateScreen({
                   data-testid="compare-pay-btn"
                   onClick={() => setIsCompareOpen(!isCompareOpen)}
                   aria-expanded={isCompareOpen}
-                  className={`px-4 py-2 rounded-control text-xs font-sans font-medium min-h-[44px] transition-colors ${
-                    isCompareOpen
+                  className={`px-4 py-2 rounded-control text-xs font-sans font-medium min-h-[44px] transition-colors ${isCompareOpen
                       ? "bg-span text-on-span"
                       : "border border-rule-strong text-ink hover:bg-sunken focus:outline-none focus:ring-2 focus:ring-focus"
-                  }`}
+                    }`}
                 >
                   {isCompareOpen ? "Close pay comparison" : "Compare with my pay"}
                 </button>
@@ -503,11 +548,10 @@ export function EstimateScreen({
                   data-testid="toggle-scenario-btn"
                   onClick={() => setIsScenarioOpen(!isScenarioOpen)}
                   aria-expanded={isScenarioOpen}
-                  className={`px-4 py-2 rounded-control text-xs font-sans font-medium min-h-[44px] transition-colors ${
-                    isScenarioOpen
+                  className={`px-4 py-2 rounded-control text-xs font-sans font-medium min-h-[44px] transition-colors ${isScenarioOpen
                       ? "bg-span text-on-span"
                       : "border border-rule-strong text-ink hover:bg-sunken focus:outline-none focus:ring-2 focus:ring-focus"
-                  }`}
+                    }`}
                 >
                   {isScenarioOpen ? "Close scenario modeling" : "Scenario modeling (PT4 Copula)"}
                 </button>
@@ -516,11 +560,10 @@ export function EstimateScreen({
                   data-testid="toggle-uncertainty-btn"
                   onClick={() => setIsUncertaintyOpen(!isUncertaintyOpen)}
                   aria-expanded={isUncertaintyOpen}
-                  className={`px-4 py-2 rounded-control text-xs font-sans font-medium min-h-[44px] transition-colors ${
-                    isUncertaintyOpen
+                  className={`px-4 py-2 rounded-control text-xs font-sans font-medium min-h-[44px] transition-colors ${isUncertaintyOpen
                       ? "bg-span text-on-span"
                       : "border border-rule-strong text-ink hover:bg-sunken focus:outline-none focus:ring-2 focus:ring-focus"
-                  }`}
+                    }`}
                 >
                   {isUncertaintyOpen ? "Close slice uncertainty" : "Slice uncertainty (UX-18)"}
                 </button>
@@ -553,8 +596,8 @@ export function EstimateScreen({
                         (profileData.years_experience ?? 4) >= 8
                           ? "SR"
                           : (profileData.years_experience ?? 4) >= 4
-                          ? "MID"
-                          : "ENTRY",
+                            ? "MID"
+                            : "ENTRY",
                       location: profileData.location_id,
                       yoe: Math.round(profileData.years_experience ?? 4),
                     }}
@@ -651,8 +694,7 @@ export function EstimateScreen({
                 </p>
                 <p>
                   <strong>Nominal 80% Coverage:</strong> The range spans from the 10th percentile
-                  ($P_{10}$) to the 90th percentile ($P_{90}$) of comparable tech compensation in
-                  India.
+                  (P10) to the 90th percentile (P90) of comparable tech compensation in India.
                 </p>
                 <p>
                   <strong>Compare-Only Guarantee (Rule R-MD-13):</strong> Any compensation figure

@@ -1,9 +1,10 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MoneyField } from "./MoneyField";
 import { SpanDelta } from "./SpanDelta";
 import { PayCompare } from "./PayCompare";
 import { EstimateScreen } from "./EstimateScreen";
+import { fetchSalaryEstimate } from "../lib/api";
 import { EstimateResponseData, AbstainedResponseData } from "../lib/types";
 
 describe("MoneyField", () => {
@@ -313,5 +314,73 @@ describe("EstimateScreen Integration", () => {
 
     // Form submission triggered
     expect(screen.getByTestId("profile-form")).toBeInTheDocument();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("displays 'Sample Preview' on default initial mount before submission", () => {
+    render(<EstimateScreen />);
+    const badge = screen.getByTestId("estimate-source-badge");
+    expect(badge).toHaveAttribute("data-source", "initial_preview");
+    expect(badge).toHaveTextContent("Sample Preview");
+  });
+
+  it("marks response_source as 'live_api' when /v1/estimates responds ok", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => sampleEstimate,
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const res = await fetchSalaryEstimate(
+      {
+        occupation_id: "SWE",
+        location_id: "BENGALURU",
+        years_experience: 4.0,
+        not_sure_experience: false,
+      },
+      { baseUrl: "https://arthaiqapi.onrender.com/" }
+    );
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://arthaiqapi.onrender.com/v1/estimates",
+      expect.objectContaining({ method: "POST" })
+    );
+    expect(res.response_source).toBe("live_api");
+    expect(res.latency_ms).toBeGreaterThanOrEqual(1);
+  });
+
+  it("displays 'Live Conformal API' badge after successful live API submission", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => sampleEstimate,
+      })
+    );
+
+    render(<EstimateScreen />);
+    fireEvent.click(screen.getByRole("button", { name: /show estimated range/i }));
+
+    await waitFor(() => {
+      const badge = screen.getByTestId("estimate-source-badge");
+      expect(badge).toHaveAttribute("data-source", "live_api");
+      expect(badge).toHaveTextContent("Live Conformal API");
+    });
+  });
+
+  it("displays 'Offline Preview Fallback' badge when live API fails", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Network offline")));
+
+    render(<EstimateScreen />);
+    fireEvent.click(screen.getByRole("button", { name: /show estimated range/i }));
+
+    await waitFor(() => {
+      const badge = screen.getByTestId("estimate-source-badge");
+      expect(badge).toHaveAttribute("data-source", "offline_fallback");
+      expect(badge).toHaveTextContent("Offline Preview Fallback");
+    });
   });
 });

@@ -12,6 +12,7 @@
  * - Deletion token is presented once and must be copied by the user.
  */
 import { useCallback, useId, useRef, useState } from "react";
+import { getApiBaseUrl } from "../lib/api";
 import { MoneyField, PayPeriod, CompensationMeasureType } from "./MoneyField";
 
 // ---------------------------------------------------------------------------
@@ -500,7 +501,7 @@ function ConfirmStep({ receipt, onClose }: ConfirmStepProps) {
 export function ContributionFlow({
   onClose,
   onComplete,
-  apiEndpoint = `${(import.meta.env.VITE_API_BASE_URL as string | undefined) || ""}/v1/contributions`,
+  apiEndpoint = `${getApiBaseUrl()}/v1/contributions`,
 }: ContributionFlowProps) {
   const [step, setStep] = useState<Step>("consent");
   const [consent, setConsent] = useState<ContributionConsentState>({
@@ -585,7 +586,7 @@ export function ContributionFlow({
               "cf-progress-step",
               step === s ? "cf-progress-active" : "",
               (step === "pay" && s === "consent") ||
-              (step === "confirm" && s !== "confirm")
+                (step === "confirm" && s !== "confirm")
                 ? "cf-progress-done"
                 : "",
             ]

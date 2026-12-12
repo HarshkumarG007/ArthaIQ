@@ -8,6 +8,7 @@
  * - Confirmation receipt is shown after successful erasure.
  */
 import { useId, useRef, useState } from "react";
+import { getApiBaseUrl } from "../lib/api";
 
 export interface MyDataModalProps {
   /** Called to close the modal. */
@@ -26,7 +27,7 @@ interface ErasureReceipt {
 
 export function MyDataModal({
   onClose,
-  apiEndpoint = `${(import.meta.env.VITE_API_BASE_URL as string | undefined) || ""}/v1/contributions/delete`,
+  apiEndpoint = `${getApiBaseUrl()}/v1/contributions/delete`,
 }: MyDataModalProps) {
   const tokenFieldId = useId();
   const [token, setToken] = useState("");
@@ -53,7 +54,7 @@ export function MyDataModal({
         const data = (await res.json().catch(() => ({}))) as { detail?: string };
         throw new Error(
           data.detail ??
-            `Erasure request failed (HTTP ${res.status}). Check your token and try again.`
+          `Erasure request failed (HTTP ${res.status}). Check your token and try again.`
         );
       }
       const data = (await res.json()) as ErasureReceipt;

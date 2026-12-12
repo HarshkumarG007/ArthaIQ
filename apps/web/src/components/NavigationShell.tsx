@@ -96,7 +96,7 @@ export function NavigationShell({
               ArthaIQ
             </h1>
             <span className="text-2xs px-2 py-0.5 rounded font-mono font-semibold bg-span-wash text-span-strong">
-              v1.0
+              v1.2
             </span>
           </div>
           <p className="text-xs font-sans text-ink-2 mt-0.5">
@@ -114,11 +114,10 @@ export function NavigationShell({
             id="nav-compensation-btn"
             onClick={() => navigateTo("compensation")}
             aria-current={mode === "compensation" ? "page" : undefined}
-            className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-control text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-focus ${
-              mode === "compensation"
+            className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-control text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-focus ${mode === "compensation"
                 ? "bg-span text-on-span shadow-sm"
                 : "text-ink hover:bg-sunken border border-transparent"
-            }`}
+              }`}
           >
             <TrendingUp className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Compensation</span>
@@ -129,22 +128,20 @@ export function NavigationShell({
             id="nav-career-btn"
             onClick={() => navigateTo("career")}
             aria-current={mode === "career" ? "page" : undefined}
-            className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-control text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-focus ${
-              mode === "career"
+            className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-control text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-focus ${mode === "career"
                 ? "bg-span text-on-span shadow-sm"
                 : "text-ink hover:bg-sunken border border-transparent"
-            }`}
+              }`}
           >
             <div className="flex items-center gap-3">
               <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Career Architect</span>
             </div>
             <span
-              className={`text-2xs px-1.5 py-0.5 rounded font-mono font-medium ${
-                mode === "career"
+              className={`text-2xs px-1.5 py-0.5 rounded font-mono font-medium ${mode === "career"
                   ? "bg-on-span text-span"
                   : "bg-sunken text-ink-2"
-              }`}
+                }`}
             >
               Local
             </span>
@@ -155,22 +152,20 @@ export function NavigationShell({
             id="nav-pilot-btn"
             onClick={() => navigateTo("pilot")}
             aria-current={mode === "pilot" ? "page" : undefined}
-            className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-control text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-focus ${
-              mode === "pilot"
+            className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-control text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-focus ${mode === "pilot"
                 ? "bg-span text-on-span shadow-sm"
                 : "text-ink hover:bg-sunken border border-transparent"
-            }`}
+              }`}
           >
             <div className="flex items-center gap-3">
               <Activity className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Pilot Telemetry</span>
             </div>
             <span
-              className={`text-2xs px-1.5 py-0.5 rounded font-mono font-medium ${
-                mode === "pilot"
+              className={`text-2xs px-1.5 py-0.5 rounded font-mono font-medium ${mode === "pilot"
                   ? "bg-on-span text-span"
                   : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
-              }`}
+                }`}
             >
               N=150
             </span>
@@ -294,9 +289,8 @@ export function NavigationShell({
           id="mobile-nav-compensation-btn"
           onClick={() => navigateTo("compensation")}
           aria-current={mode === "compensation" ? "page" : undefined}
-          className={`flex flex-col items-center justify-center w-16 h-12 rounded-control text-xs font-medium focus:outline-none focus:ring-2 focus:ring-focus ${
-            mode === "compensation" ? "text-span font-bold" : "text-ink-2 hover:text-ink"
-          }`}
+          className={`flex flex-col items-center justify-center w-16 h-12 rounded-control text-xs font-medium focus:outline-none focus:ring-2 focus:ring-focus ${mode === "compensation" ? "text-span font-bold" : "text-ink-2 hover:text-ink"
+            }`}
         >
           <TrendingUp className="w-5 h-5" aria-hidden="true" />
           <span className="text-2xs mt-0.5">Pay</span>
@@ -307,9 +301,8 @@ export function NavigationShell({
           id="mobile-nav-career-btn"
           onClick={() => navigateTo("career")}
           aria-current={mode === "career" ? "page" : undefined}
-          className={`flex flex-col items-center justify-center w-14 h-12 rounded-control text-xs font-medium focus:outline-none focus:ring-2 focus:ring-focus ${
-            mode === "career" ? "text-span font-bold" : "text-ink-2 hover:text-ink"
-          }`}
+          className={`flex flex-col items-center justify-center w-14 h-12 rounded-control text-xs font-medium focus:outline-none focus:ring-2 focus:ring-focus ${mode === "career" ? "text-span font-bold" : "text-ink-2 hover:text-ink"
+            }`}
         >
           <Compass className="w-5 h-5" aria-hidden="true" />
           <span className="text-2xs mt-0.5">Career</span>
@@ -320,9 +313,8 @@ export function NavigationShell({
           id="mobile-nav-pilot-btn"
           onClick={() => navigateTo("pilot")}
           aria-current={mode === "pilot" ? "page" : undefined}
-          className={`flex flex-col items-center justify-center w-14 h-12 rounded-control text-xs font-medium focus:outline-none focus:ring-2 focus:ring-focus ${
-            mode === "pilot" ? "text-span font-bold" : "text-ink-2 hover:text-ink"
-          }`}
+          className={`flex flex-col items-center justify-center w-14 h-12 rounded-control text-xs font-medium focus:outline-none focus:ring-2 focus:ring-focus ${mode === "pilot" ? "text-span font-bold" : "text-ink-2 hover:text-ink"
+            }`}
         >
           <Activity className="w-5 h-5" aria-hidden="true" />
           <span className="text-2xs mt-0.5">Pilot</span>

@@ -13,6 +13,14 @@ export interface EstimateRequestOptions {
 }
 
 /**
+ * Resolve configured API base URL without trailing slash.
+ */
+export function getApiBaseUrl(): string {
+  const raw = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "";
+  return raw.replace(/\/+$/, "");
+}
+
+/**
  * Computes deterministic simulated estimates when backend is offline or during testing.
  * Strictly adheres to Rung F champion specifications (INR LPA nominal basis).
  */
@@ -43,6 +51,7 @@ export function computeSimulatedEstimate(
       as_of: "2026-10-19",
       model_version: "0.1.0",
       data_snapshot_id: "SNAP-CANONICAL-20261018",
+      response_source: "offline_fallback",
     };
     return abstained;
   }
@@ -72,6 +81,7 @@ export function computeSimulatedEstimate(
       as_of: "2026-10-19",
       model_version: "0.1.0",
       data_snapshot_id: "SNAP-CANONICAL-20261018",
+      response_source: "offline_fallback",
     };
     return abstained;
   }
@@ -205,6 +215,7 @@ export function computeSimulatedEstimate(
     model_version: "0.1.0",
     data_snapshot_id: "SNAP-CANONICAL-20261018",
     comparison,
+    response_source: "offline_fallback",
   };
 
   return response;
@@ -217,8 +228,13 @@ export async function fetchSalaryEstimate(
   profile: ProfileFormData,
   options: EstimateRequestOptions = {}
 ): Promise<EstimateApiResponse> {
-  const envBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "";
-  const { currentCompensation, currency = "INR", asOf, baseUrl = envBaseUrl } = options;
+  const {
+    currentCompensation,
+    currency = "INR",
+    asOf,
+    baseUrl = getApiBaseUrl(),
+  } = options;
+  const cleanBaseUrl = baseUrl.replace(/\/+$/, "");
 
   const payload = {
     profile: {
@@ -236,8 +252,9 @@ export async function fetchSalaryEstimate(
     current_compensation: currentCompensation ?? null,
   };
 
+  const startedAt = Date.now();
   try {
-    const res = await fetch(`${baseUrl}/v1/estimates`, {
+    const res = await fetch(`${cleanBaseUrl}/v1/estimates`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -247,7 +264,12 @@ export async function fetchSalaryEstimate(
 
     if (res.ok) {
       const data = (await res.json()) as EstimateApiResponse;
-      return data;
+      const latencyMs = Math.max(1, Math.round(Date.now() - startedAt));
+      return {
+        ...data,
+        response_source: "live_api",
+        latency_ms: latencyMs,
+      };
     }
   } catch {
     // Backend offline or unreachable (e.g. preview client mode) — fall back to calibrated simulation
